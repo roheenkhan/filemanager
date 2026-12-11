@@ -51,7 +51,7 @@ const fileContextSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-fileContextSchema.pre("save", function normalize(next) {
+fileContextSchema.pre("save", function normalize() {
   this.normalized = {
     employee: normalizeText(this.employee),
     department: normalizeText(this.department),
@@ -60,7 +60,6 @@ fileContextSchema.pre("save", function normalize(next) {
     category: normalizeText(this.category),
     tags: this.tags.map((tag) => normalizeText(tag)).filter(Boolean)
   };
-  next();
 });
 
 const FileContext = mongoose.model("FileContext", fileContextSchema);

@@ -16,7 +16,7 @@
     "express-rate-limit": "^8.7.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.9.5",
+    "mongoose": "^9.13.4",
     "morgan": "^1.10.0",
     "multer": "^2.1.1",
     "socket.io": "^4.8.4",
@@ -28,5 +28,9 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "overrides": {
+    "ws": "^8.23.0",
+    "minimatch": "^11.0.8"
   }
 }
